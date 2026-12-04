@@ -31,13 +31,13 @@
             <td class="headerValue">lcov.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryHi">95.1&nbsp;%</td>
-            <td class="headerCovTableEntry">142</td>
-            <td class="headerCovTableEntry">135</td>
+            <td class="headerCovTableEntryHi">95.6&nbsp;%</td>
+            <td class="headerCovTableEntry">160</td>
+            <td class="headerCovTableEntry">153</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-25 09:58:32</td>
+            <td class="headerValue">2026-12-04 10:23:57</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">-</td>
@@ -356,119 +356,171 @@
 <span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">           1 :   DateTime getRequiredDateTime(String key) =&gt;</span></span>
 <span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">           3 :       getDateTime(key) ?? (throw FormatException('$key is not a date'));</span></span>
 <span id="L296"><span class="lineNum">     296</span>              : </span>
-<span id="L297"><span class="lineNum">     297</span>              :   /// Extracts the value for the given [key], supporting nested keys using dot notation.</span>
-<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">           3 :   dynamic _extractValue(String key) {</span></span>
-<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">           3 :     final parts = key.split('.');</span></span>
-<span id="L300"><span class="lineNum">     300</span>              :     dynamic value = this;</span>
-<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">           6 :     for (final part in parts) {</span></span>
-<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">           6 :       if (value is Map &amp;&amp; value.containsKey(part)) {</span></span>
-<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">           3 :         value = value[part];</span></span>
-<span id="L304"><span class="lineNum">     304</span>              :       } else {</span>
-<span id="L305"><span class="lineNum">     305</span>              :         return null;</span>
-<span id="L306"><span class="lineNum">     306</span>              :       }</span>
-<span id="L307"><span class="lineNum">     307</span>              :     }</span>
-<span id="L308"><span class="lineNum">     308</span>              :     return value;</span>
-<span id="L309"><span class="lineNum">     309</span>              :   }</span>
-<span id="L310"><span class="lineNum">     310</span>              : </span>
-<span id="L311"><span class="lineNum">     311</span>              :   /// Converts [value] to type [T]. Returns null if conversion is not possible.</span>
-<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">           2 :   static T? _convertValue&lt;T&gt;(dynamic value) {</span></span>
-<span id="L313"><span class="lineNum">     313</span>              :     if (value == null) {</span>
-<span id="L314"><span class="lineNum">     314</span>              :       return null;</span>
-<span id="L315"><span class="lineNum">     315</span>              :     }</span>
-<span id="L316"><span class="lineNum">     316</span>              : </span>
-<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">           2 :     if (T == bool) {</span></span>
-<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">           1 :       return _convertToBool(value) as T?;</span></span>
-<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">           2 :     } else if (T == String) {</span></span>
-<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">           2 :       return _convertToString(value) as T?;</span></span>
-<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">           2 :     } else if (T == int) {</span></span>
-<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">           1 :       return _convertToInt(value) as T?;</span></span>
-<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">           2 :     } else if (T == double) {</span></span>
-<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">           1 :       return _convertToDouble(value) as T?;</span></span>
-<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">           2 :     } else if (T == num) {</span></span>
-<span id="L326"><span class="lineNum">     326</span> <span class="tlaUNC">           0 :       return _convertToNum(value) as T?;</span></span>
-<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">           4 :     } else if (T == List || T == Map) {</span></span>
-<span id="L328"><span class="lineNum">     328</span>              :       try {</span>
-<span id="L329"><span class="lineNum">     329</span>              :         return value as T;</span>
-<span id="L330"><span class="lineNum">     330</span>              :       } catch (e) {</span>
-<span id="L331"><span class="lineNum">     331</span>              :         return null;</span>
-<span id="L332"><span class="lineNum">     332</span>              :       }</span>
-<span id="L333"><span class="lineNum">     333</span>              :     } else {</span>
-<span id="L334"><span class="lineNum">     334</span>              :       try {</span>
-<span id="L335"><span class="lineNum">     335</span>              :         return value as T;</span>
-<span id="L336"><span class="lineNum">     336</span>              :       } catch (e) {</span>
-<span id="L337"><span class="lineNum">     337</span>              :         return null;</span>
-<span id="L338"><span class="lineNum">     338</span>              :       }</span>
-<span id="L339"><span class="lineNum">     339</span>              :     }</span>
-<span id="L340"><span class="lineNum">     340</span>              :   }</span>
-<span id="L341"><span class="lineNum">     341</span>              : </span>
-<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">           1 :   static bool? _convertToBool(dynamic value) {</span></span>
-<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">           1 :     if (value is bool) {</span></span>
-<span id="L344"><span class="lineNum">     344</span>              :       return value;</span>
-<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">           1 :     } else if (value is String) {</span></span>
-<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">           1 :       final lowerValue = value.toLowerCase();</span></span>
-<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">           1 :       if (lowerValue == 'true') return true;</span></span>
-<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">           1 :       if (lowerValue == 'false') return false;</span></span>
-<span id="L349"><span class="lineNum">     349</span>              :     }</span>
-<span id="L350"><span class="lineNum">     350</span>              :     return null;</span>
-<span id="L351"><span class="lineNum">     351</span>              :   }</span>
-<span id="L352"><span class="lineNum">     352</span>              : </span>
-<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">           2 :   static String? _convertToString(dynamic value) {</span></span>
-<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">           2 :     if (value is String) {</span></span>
-<span id="L355"><span class="lineNum">     355</span>              :       return value;</span>
-<span id="L356"><span class="lineNum">     356</span>              :     } else if (value != null) {</span>
-<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">           2 :       return value.toString();</span></span>
-<span id="L358"><span class="lineNum">     358</span>              :     }</span>
-<span id="L359"><span class="lineNum">     359</span>              :     return null;</span>
-<span id="L360"><span class="lineNum">     360</span>              :   }</span>
-<span id="L361"><span class="lineNum">     361</span>              : </span>
-<span id="L362"><span class="lineNum">     362</span> <span class="tlaGNC">           1 :   static int? _convertToInt(dynamic value) {</span></span>
-<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">           1 :     if (value is int) {</span></span>
-<span id="L364"><span class="lineNum">     364</span>              :       return value;</span>
-<span id="L365"><span class="lineNum">     365</span> <span class="tlaGNC">           1 :     } else if (value is num) {</span></span>
-<span id="L366"><span class="lineNum">     366</span> <span class="tlaUNC">           0 :       return value.toInt();</span></span>
-<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">           1 :     } else if (value is String) {</span></span>
-<span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">           1 :       return int.tryParse(value);</span></span>
-<span id="L369"><span class="lineNum">     369</span>              :     }</span>
-<span id="L370"><span class="lineNum">     370</span>              :     return null;</span>
-<span id="L371"><span class="lineNum">     371</span>              :   }</span>
-<span id="L372"><span class="lineNum">     372</span>              : </span>
-<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">           1 :   static double? _convertToDouble(dynamic value) {</span></span>
-<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">           1 :     if (value is double) {</span></span>
-<span id="L375"><span class="lineNum">     375</span>              :       return value;</span>
-<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">           1 :     } else if (value is num) {</span></span>
-<span id="L377"><span class="lineNum">     377</span> <span class="tlaUNC">           0 :       return value.toDouble();</span></span>
-<span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">           1 :     } else if (value is String) {</span></span>
-<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">           1 :       return double.tryParse(value);</span></span>
-<span id="L380"><span class="lineNum">     380</span>              :     }</span>
-<span id="L381"><span class="lineNum">     381</span>              :     return null;</span>
-<span id="L382"><span class="lineNum">     382</span>              :   }</span>
-<span id="L383"><span class="lineNum">     383</span>              : </span>
-<span id="L384"><span class="lineNum">     384</span> <span class="tlaGNC">           1 :   static double? _decimalOrNull(dynamic value) {</span></span>
-<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">           2 :     if (value is num) return value.toDouble();</span></span>
-<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">           1 :     if (value is! String) return null;</span></span>
-<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">           3 :     return double.tryParse(value.trim().replaceAll(',', '.'));</span></span>
-<span id="L388"><span class="lineNum">     388</span>              :   }</span>
-<span id="L389"><span class="lineNum">     389</span>              : </span>
-<span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">           2 :   static int? _wholeOrNull(dynamic value) {</span></span>
-<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">           2 :     if (value is int) return value;</span></span>
-<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">           2 :     if (value is double) {</span></span>
-<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">           6 :       return value.isFinite &amp;&amp; value == value.truncateToDouble()</span></span>
-<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">           2 :           ? value.toInt()</span></span>
-<span id="L395"><span class="lineNum">     395</span>              :           : null;</span>
-<span id="L396"><span class="lineNum">     396</span>              :     }</span>
-<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">           6 :     if (value is String) return int.tryParse(value.trim());</span></span>
-<span id="L398"><span class="lineNum">     398</span>              :     return null;</span>
-<span id="L399"><span class="lineNum">     399</span>              :   }</span>
-<span id="L400"><span class="lineNum">     400</span>              : </span>
-<span id="L401"><span class="lineNum">     401</span> <span class="tlaUNC">           0 :   static num? _convertToNum(dynamic value) {</span></span>
-<span id="L402"><span class="lineNum">     402</span> <span class="tlaUNC">           0 :     if (value is num) {</span></span>
-<span id="L403"><span class="lineNum">     403</span>              :       return value;</span>
-<span id="L404"><span class="lineNum">     404</span> <span class="tlaUNC">           0 :     } else if (value is String) {</span></span>
-<span id="L405"><span class="lineNum">     405</span> <span class="tlaUNC">           0 :       return num.tryParse(value);</span></span>
-<span id="L406"><span class="lineNum">     406</span>              :     }</span>
-<span id="L407"><span class="lineNum">     407</span>              :     return null;</span>
-<span id="L408"><span class="lineNum">     408</span>              :   }</span>
-<span id="L409"><span class="lineNum">     409</span>              : }</span>
+<span id="L297"><span class="lineNum">     297</span>              :   /// Retrieves the calendar day written at the start of the text under</span>
+<span id="L298"><span class="lineNum">     298</span>              :   /// [key], as `yyyy-MM-dd`.</span>
+<span id="L299"><span class="lineNum">     299</span>              :   ///</span>
+<span id="L300"><span class="lineNum">     300</span>              :   /// - **Returns**: A local `DateTime(year, month, day)` of the day as</span>
+<span id="L301"><span class="lineNum">     301</span>              :   ///   written. A time or an offset after the day is ignored, never</span>
+<span id="L302"><span class="lineNum">     302</span>              :   ///   converted: `2026-10-26T00:00:00+01:00` is 26 October on every device.</span>
+<span id="L303"><span class="lineNum">     303</span>              :   ///   Leading whitespace is ignored.</span>
+<span id="L304"><span class="lineNum">     304</span>              :   /// - **Null Handling**: `null` for a day that does not exist (`2026-02-31`</span>
+<span id="L305"><span class="lineNum">     305</span>              :   ///   would roll over to March), for a text that does not start with a day</span>
+<span id="L306"><span class="lineNum">     306</span>              :   ///   and for any value that is not a [String].</span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">           1 :   DateTime? getCalendarDay(String key) {</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">           1 :     final value = _extractValue(key);</span></span>
+<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">           1 :     if (value is! String) return null;</span></span>
+<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">           3 :     final match = _calendarDayPattern.firstMatch(value.trimLeft());</span></span>
+<span id="L311"><span class="lineNum">     311</span>              :     if (match == null) return null;</span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">           2 :     final year = int.parse(match.group(1)!);</span></span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">           2 :     final month = int.parse(match.group(2)!);</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">           2 :     final day = int.parse(match.group(3)!);</span></span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">           1 :     final date = DateTime(year, month, day);</span></span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">           6 :     if (date.year != year || date.month != month || date.day != day) {</span></span>
+<span id="L317"><span class="lineNum">     317</span>              :       return null;</span>
+<span id="L318"><span class="lineNum">     318</span>              :     }</span>
+<span id="L319"><span class="lineNum">     319</span>              :     return date;</span>
+<span id="L320"><span class="lineNum">     320</span>              :   }</span>
+<span id="L321"><span class="lineNum">     321</span>              : </span>
+<span id="L322"><span class="lineNum">     322</span>              :   /// Retrieves a calendar day for the given [key], read as in</span>
+<span id="L323"><span class="lineNum">     323</span>              :   /// [getCalendarDay].</span>
+<span id="L324"><span class="lineNum">     324</span>              :   ///</span>
+<span id="L325"><span class="lineNum">     325</span>              :   /// - **Errors**: [FormatException] (`&lt;key&gt; is not a calendar day`) when</span>
+<span id="L326"><span class="lineNum">     326</span>              :   ///   [getCalendarDay] would return `null`.</span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">           1 :   DateTime getRequiredCalendarDay(String key) =&gt;</span></span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">           1 :       getCalendarDay(key) ??</span></span>
+<span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">           2 :       (throw FormatException('$key is not a calendar day'));</span></span>
+<span id="L330"><span class="lineNum">     330</span>              : </span>
+<span id="L331"><span class="lineNum">     331</span>              :   /// Retrieves the objects of the list under [key], in order: the required</span>
+<span id="L332"><span class="lineNum">     332</span>              :   /// version of [getObjectList].</span>
+<span id="L333"><span class="lineNum">     333</span>              :   ///</span>
+<span id="L334"><span class="lineNum">     334</span>              :   /// - **Returns**: The entries of the list; an empty list only when the</span>
+<span id="L335"><span class="lineNum">     335</span>              :   ///   value is an empty list.</span>
+<span id="L336"><span class="lineNum">     336</span>              :   /// - **Errors**: [FormatException] (`&lt;key&gt; is not a list of objects`) when</span>
+<span id="L337"><span class="lineNum">     337</span>              :   ///   [key] is not found or is `null`, when its value is not a list, or when</span>
+<span id="L338"><span class="lineNum">     338</span>              :   ///   an entry is not a `Map&lt;String, dynamic&gt;`. No entry is ever skipped.</span>
+<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">           1 :   List&lt;Map&lt;String, dynamic&gt;&gt; getRequiredObjectList(String key) {</span></span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">           1 :     final value = _extractValue(key);</span></span>
+<span id="L341"><span class="lineNum">     341</span> <span class="tlaGNC">           4 :     if (value is List &amp;&amp; value.every((item) =&gt; item is Map&lt;String, dynamic&gt;)) {</span></span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">           2 :       return value.cast&lt;Map&lt;String, dynamic&gt;&gt;().toList();</span></span>
+<span id="L343"><span class="lineNum">     343</span>              :     }</span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">           2 :     throw FormatException('$key is not a list of objects');</span></span>
+<span id="L345"><span class="lineNum">     345</span>              :   }</span>
+<span id="L346"><span class="lineNum">     346</span>              : </span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">           3 :   static final _calendarDayPattern = RegExp(r'^(\d{4})-(\d{2})-(\d{2})(?!\d)');</span></span>
+<span id="L348"><span class="lineNum">     348</span>              : </span>
+<span id="L349"><span class="lineNum">     349</span>              :   /// Extracts the value for the given [key], supporting nested keys using dot notation.</span>
+<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">           4 :   dynamic _extractValue(String key) {</span></span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">           4 :     final parts = key.split('.');</span></span>
+<span id="L352"><span class="lineNum">     352</span>              :     dynamic value = this;</span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">           8 :     for (final part in parts) {</span></span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">           8 :       if (value is Map &amp;&amp; value.containsKey(part)) {</span></span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">           4 :         value = value[part];</span></span>
+<span id="L356"><span class="lineNum">     356</span>              :       } else {</span>
+<span id="L357"><span class="lineNum">     357</span>              :         return null;</span>
+<span id="L358"><span class="lineNum">     358</span>              :       }</span>
+<span id="L359"><span class="lineNum">     359</span>              :     }</span>
+<span id="L360"><span class="lineNum">     360</span>              :     return value;</span>
+<span id="L361"><span class="lineNum">     361</span>              :   }</span>
+<span id="L362"><span class="lineNum">     362</span>              : </span>
+<span id="L363"><span class="lineNum">     363</span>              :   /// Converts [value] to type [T]. Returns null if conversion is not possible.</span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">           2 :   static T? _convertValue&lt;T&gt;(dynamic value) {</span></span>
+<span id="L365"><span class="lineNum">     365</span>              :     if (value == null) {</span>
+<span id="L366"><span class="lineNum">     366</span>              :       return null;</span>
+<span id="L367"><span class="lineNum">     367</span>              :     }</span>
+<span id="L368"><span class="lineNum">     368</span>              : </span>
+<span id="L369"><span class="lineNum">     369</span> <span class="tlaGNC">           2 :     if (T == bool) {</span></span>
+<span id="L370"><span class="lineNum">     370</span> <span class="tlaGNC">           1 :       return _convertToBool(value) as T?;</span></span>
+<span id="L371"><span class="lineNum">     371</span> <span class="tlaGNC">           2 :     } else if (T == String) {</span></span>
+<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">           2 :       return _convertToString(value) as T?;</span></span>
+<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">           2 :     } else if (T == int) {</span></span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">           1 :       return _convertToInt(value) as T?;</span></span>
+<span id="L375"><span class="lineNum">     375</span> <span class="tlaGNC">           2 :     } else if (T == double) {</span></span>
+<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">           1 :       return _convertToDouble(value) as T?;</span></span>
+<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC">           2 :     } else if (T == num) {</span></span>
+<span id="L378"><span class="lineNum">     378</span> <span class="tlaUNC">           0 :       return _convertToNum(value) as T?;</span></span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">           4 :     } else if (T == List || T == Map) {</span></span>
+<span id="L380"><span class="lineNum">     380</span>              :       try {</span>
+<span id="L381"><span class="lineNum">     381</span>              :         return value as T;</span>
+<span id="L382"><span class="lineNum">     382</span>              :       } catch (e) {</span>
+<span id="L383"><span class="lineNum">     383</span>              :         return null;</span>
+<span id="L384"><span class="lineNum">     384</span>              :       }</span>
+<span id="L385"><span class="lineNum">     385</span>              :     } else {</span>
+<span id="L386"><span class="lineNum">     386</span>              :       try {</span>
+<span id="L387"><span class="lineNum">     387</span>              :         return value as T;</span>
+<span id="L388"><span class="lineNum">     388</span>              :       } catch (e) {</span>
+<span id="L389"><span class="lineNum">     389</span>              :         return null;</span>
+<span id="L390"><span class="lineNum">     390</span>              :       }</span>
+<span id="L391"><span class="lineNum">     391</span>              :     }</span>
+<span id="L392"><span class="lineNum">     392</span>              :   }</span>
+<span id="L393"><span class="lineNum">     393</span>              : </span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">           1 :   static bool? _convertToBool(dynamic value) {</span></span>
+<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">           1 :     if (value is bool) {</span></span>
+<span id="L396"><span class="lineNum">     396</span>              :       return value;</span>
+<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">           1 :     } else if (value is String) {</span></span>
+<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">           1 :       final lowerValue = value.toLowerCase();</span></span>
+<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">           1 :       if (lowerValue == 'true') return true;</span></span>
+<span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">           1 :       if (lowerValue == 'false') return false;</span></span>
+<span id="L401"><span class="lineNum">     401</span>              :     }</span>
+<span id="L402"><span class="lineNum">     402</span>              :     return null;</span>
+<span id="L403"><span class="lineNum">     403</span>              :   }</span>
+<span id="L404"><span class="lineNum">     404</span>              : </span>
+<span id="L405"><span class="lineNum">     405</span> <span class="tlaGNC">           2 :   static String? _convertToString(dynamic value) {</span></span>
+<span id="L406"><span class="lineNum">     406</span> <span class="tlaGNC">           2 :     if (value is String) {</span></span>
+<span id="L407"><span class="lineNum">     407</span>              :       return value;</span>
+<span id="L408"><span class="lineNum">     408</span>              :     } else if (value != null) {</span>
+<span id="L409"><span class="lineNum">     409</span> <span class="tlaGNC">           2 :       return value.toString();</span></span>
+<span id="L410"><span class="lineNum">     410</span>              :     }</span>
+<span id="L411"><span class="lineNum">     411</span>              :     return null;</span>
+<span id="L412"><span class="lineNum">     412</span>              :   }</span>
+<span id="L413"><span class="lineNum">     413</span>              : </span>
+<span id="L414"><span class="lineNum">     414</span> <span class="tlaGNC">           1 :   static int? _convertToInt(dynamic value) {</span></span>
+<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">           1 :     if (value is int) {</span></span>
+<span id="L416"><span class="lineNum">     416</span>              :       return value;</span>
+<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC">           1 :     } else if (value is num) {</span></span>
+<span id="L418"><span class="lineNum">     418</span> <span class="tlaUNC">           0 :       return value.toInt();</span></span>
+<span id="L419"><span class="lineNum">     419</span> <span class="tlaGNC">           1 :     } else if (value is String) {</span></span>
+<span id="L420"><span class="lineNum">     420</span> <span class="tlaGNC">           1 :       return int.tryParse(value);</span></span>
+<span id="L421"><span class="lineNum">     421</span>              :     }</span>
+<span id="L422"><span class="lineNum">     422</span>              :     return null;</span>
+<span id="L423"><span class="lineNum">     423</span>              :   }</span>
+<span id="L424"><span class="lineNum">     424</span>              : </span>
+<span id="L425"><span class="lineNum">     425</span> <span class="tlaGNC">           1 :   static double? _convertToDouble(dynamic value) {</span></span>
+<span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">           1 :     if (value is double) {</span></span>
+<span id="L427"><span class="lineNum">     427</span>              :       return value;</span>
+<span id="L428"><span class="lineNum">     428</span> <span class="tlaGNC">           1 :     } else if (value is num) {</span></span>
+<span id="L429"><span class="lineNum">     429</span> <span class="tlaUNC">           0 :       return value.toDouble();</span></span>
+<span id="L430"><span class="lineNum">     430</span> <span class="tlaGNC">           1 :     } else if (value is String) {</span></span>
+<span id="L431"><span class="lineNum">     431</span> <span class="tlaGNC">           1 :       return double.tryParse(value);</span></span>
+<span id="L432"><span class="lineNum">     432</span>              :     }</span>
+<span id="L433"><span class="lineNum">     433</span>              :     return null;</span>
+<span id="L434"><span class="lineNum">     434</span>              :   }</span>
+<span id="L435"><span class="lineNum">     435</span>              : </span>
+<span id="L436"><span class="lineNum">     436</span> <span class="tlaGNC">           1 :   static double? _decimalOrNull(dynamic value) {</span></span>
+<span id="L437"><span class="lineNum">     437</span> <span class="tlaGNC">           2 :     if (value is num) return value.toDouble();</span></span>
+<span id="L438"><span class="lineNum">     438</span> <span class="tlaGNC">           1 :     if (value is! String) return null;</span></span>
+<span id="L439"><span class="lineNum">     439</span> <span class="tlaGNC">           3 :     return double.tryParse(value.trim().replaceAll(',', '.'));</span></span>
+<span id="L440"><span class="lineNum">     440</span>              :   }</span>
+<span id="L441"><span class="lineNum">     441</span>              : </span>
+<span id="L442"><span class="lineNum">     442</span> <span class="tlaGNC">           2 :   static int? _wholeOrNull(dynamic value) {</span></span>
+<span id="L443"><span class="lineNum">     443</span> <span class="tlaGNC">           2 :     if (value is int) return value;</span></span>
+<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">           2 :     if (value is double) {</span></span>
+<span id="L445"><span class="lineNum">     445</span> <span class="tlaGNC">           6 :       return value.isFinite &amp;&amp; value == value.truncateToDouble()</span></span>
+<span id="L446"><span class="lineNum">     446</span> <span class="tlaGNC">           2 :           ? value.toInt()</span></span>
+<span id="L447"><span class="lineNum">     447</span>              :           : null;</span>
+<span id="L448"><span class="lineNum">     448</span>              :     }</span>
+<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">           6 :     if (value is String) return int.tryParse(value.trim());</span></span>
+<span id="L450"><span class="lineNum">     450</span>              :     return null;</span>
+<span id="L451"><span class="lineNum">     451</span>              :   }</span>
+<span id="L452"><span class="lineNum">     452</span>              : </span>
+<span id="L453"><span class="lineNum">     453</span> <span class="tlaUNC">           0 :   static num? _convertToNum(dynamic value) {</span></span>
+<span id="L454"><span class="lineNum">     454</span> <span class="tlaUNC">           0 :     if (value is num) {</span></span>
+<span id="L455"><span class="lineNum">     455</span>              :       return value;</span>
+<span id="L456"><span class="lineNum">     456</span> <span class="tlaUNC">           0 :     } else if (value is String) {</span></span>
+<span id="L457"><span class="lineNum">     457</span> <span class="tlaUNC">           0 :       return num.tryParse(value);</span></span>
+<span id="L458"><span class="lineNum">     458</span>              :     }</span>
+<span id="L459"><span class="lineNum">     459</span>              :     return null;</span>
+<span id="L460"><span class="lineNum">     460</span>              :   }</span>
+<span id="L461"><span class="lineNum">     461</span>              : }</span>
         </pre>
               </td>
             </tr>

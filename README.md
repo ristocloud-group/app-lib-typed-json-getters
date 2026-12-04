@@ -25,7 +25,7 @@ dependencies:
   typed_json_getters:
     git:
       url: https://github.com/ristocloud-group/app-lib-typed-json-getters
-      ref: v0.2.0
+      ref: v0.3.0
 ```
 
 Then import it:
@@ -116,8 +116,15 @@ For fields a model cannot be built without (ids, names, dates), these readers re
 | `getRequiredObject(key)` | the `Map<String, dynamic>` under the key; keys that are not strings are written as text, as in `getNullableMap<String, dynamic>` | `FormatException('<key> is not an object')` |
 | `getDateTime(key)` | a `DateTime` parsed with `DateTime.tryParse`, only from a `String` | `null`: a number, a map or a text that is not a date |
 | `getRequiredDateTime(key)` | a `DateTime`, read as `getDateTime` | `FormatException('<key> is not a date')` |
+| `getCalendarDay(key)` | the `yyyy-MM-dd` day at the start of a `String`, as a local `DateTime(y, m, d)` | `null`: a day that does not exist, a text that does not start with a day, any other value |
+| `getRequiredCalendarDay(key)` | a day, read as `getCalendarDay` | `FormatException('<key> is not a calendar day')` |
+| `getRequiredObjectList(key)` | the `Map<String, dynamic>` entries of a list, in order | `FormatException('<key> is not a list of objects')` |
 
 `getDateTime` keeps the time zone of the text: call `.toLocal()` when you need local time. A number is never a date: `20261124` is `null`, while `DateTime.parse('20261124')` would accept the same digits as text.
+
+`getCalendarDay` reads the day as written and never converts it: `2026-10-26T00:00:00+01:00` is 26 October on every device, where `getDateTime(...).toLocal()` would give 25 October on a device in UTC. `2026-02-31` is `null`, not 3 March.
+
+`getRequiredObjectList` is the required version of `getObjectList`: a missing or `null` key is an error, not an empty list, and an entry that is not an object fails the whole list instead of being skipped.
 
 ```dart
 final reservation = <String, dynamic>{
@@ -125,6 +132,11 @@ final reservation = <String, dynamic>{
   'Confirmed': 1,
   'Date': '2026-11-24T12:30:00Z',
   'MealType': {'ID': 3, 'Name': 'Pranzo'},
+  'ServiceDay': '2026-11-24T00:00:00+01:00',
+  'Courses': [
+    {'ID': 1},
+    {'ID': 2},
+  ],
 };
 
 reservation.getRequiredWholeNumber('ID'); // 42
@@ -133,6 +145,8 @@ reservation.getRequiredString('MealType.Name'); // 'Pranzo'
 reservation.getRequiredObject('MealType'); // {ID: 3, Name: Pranzo}
 reservation.getRequiredDateTime('Date').toLocal(); // local time of 12:30 UTC
 reservation.getDateTime('DeliveredAt'); // null
+reservation.getRequiredCalendarDay('ServiceDay'); // DateTime(2026, 11, 24)
+reservation.getRequiredObjectList('Courses'); // [{ID: 1}, {ID: 2}]
 reservation.getRequiredWholeNumber('MealType.Code');
 // throws FormatException: MealType.Code is not a whole number
 ```

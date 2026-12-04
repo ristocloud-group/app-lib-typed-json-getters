@@ -294,6 +294,58 @@ extension TypedJsonGettersExtension on Map<String, dynamic> {
   DateTime getRequiredDateTime(String key) =>
       getDateTime(key) ?? (throw FormatException('$key is not a date'));
 
+  /// Retrieves the calendar day written at the start of the text under
+  /// [key], as `yyyy-MM-dd`.
+  ///
+  /// - **Returns**: A local `DateTime(year, month, day)` of the day as
+  ///   written. A time or an offset after the day is ignored, never
+  ///   converted: `2026-10-26T00:00:00+01:00` is 26 October on every device.
+  ///   Leading whitespace is ignored.
+  /// - **Null Handling**: `null` for a day that does not exist (`2026-02-31`
+  ///   would roll over to March), for a text that does not start with a day
+  ///   and for any value that is not a [String].
+  DateTime? getCalendarDay(String key) {
+    final value = _extractValue(key);
+    if (value is! String) return null;
+    final match = _calendarDayPattern.firstMatch(value.trimLeft());
+    if (match == null) return null;
+    final year = int.parse(match.group(1)!);
+    final month = int.parse(match.group(2)!);
+    final day = int.parse(match.group(3)!);
+    final date = DateTime(year, month, day);
+    if (date.year != year || date.month != month || date.day != day) {
+      return null;
+    }
+    return date;
+  }
+
+  /// Retrieves a calendar day for the given [key], read as in
+  /// [getCalendarDay].
+  ///
+  /// - **Errors**: [FormatException] (`<key> is not a calendar day`) when
+  ///   [getCalendarDay] would return `null`.
+  DateTime getRequiredCalendarDay(String key) =>
+      getCalendarDay(key) ??
+      (throw FormatException('$key is not a calendar day'));
+
+  /// Retrieves the objects of the list under [key], in order: the required
+  /// version of [getObjectList].
+  ///
+  /// - **Returns**: The entries of the list; an empty list only when the
+  ///   value is an empty list.
+  /// - **Errors**: [FormatException] (`<key> is not a list of objects`) when
+  ///   [key] is not found or is `null`, when its value is not a list, or when
+  ///   an entry is not a `Map<String, dynamic>`. No entry is ever skipped.
+  List<Map<String, dynamic>> getRequiredObjectList(String key) {
+    final value = _extractValue(key);
+    if (value is List && value.every((item) => item is Map<String, dynamic>)) {
+      return value.cast<Map<String, dynamic>>().toList();
+    }
+    throw FormatException('$key is not a list of objects');
+  }
+
+  static final _calendarDayPattern = RegExp(r'^(\d{4})-(\d{2})-(\d{2})(?!\d)');
+
   /// Extracts the value for the given [key], supporting nested keys using dot notation.
   dynamic _extractValue(String key) {
     final parts = key.split('.');
